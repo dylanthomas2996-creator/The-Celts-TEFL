@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Celts, Ireland's Ancient People</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#101c14;
+    --bg-deep2:#0b140e;
+    --parchment:#ece3cd;
+    --parchment2:#e2d7bb;
+    --stone:#8c8577;
+    --moss:#7fa15f;
+    --moss-dark:#4f7a3f;
+    --gold:#c9a227;
+    --rust:#b5502e;
+    --ink:#20241d;
+    --cream:#ece6d8;
+    --muted:#9aa48f;
+    --muted-dark:#5c6656;
+    --line:#2a3a28;
+    --maxw:920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg-deep);
+    color:var(--cream);
+    font-family:'Spectral', serif;
+    font-size:17px;
+    line-height:1.65;
+  }
+  h1,h2,h3,.display{
+    font-family:'Cinzel', serif;
+    letter-spacing:0.01em;
+    font-weight:600;
+    margin:0;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 10px 0;
+  }
+  a{color:var(--gold);}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  section{padding:110px 0; position:relative;}
+  .light{background:var(--parchment); color:var(--ink);}
+  .light .eyebrow{color:var(--moss-dark);}
+  .light a{color:var(--moss-dark);}
+  .muted{color:var(--muted);}
+  .light .muted{color:#6b6350;}
+
+  /* ---------- nav dots ---------- */
+  #dotnav{
+    position:fixed; right:22px; top:50%; transform:translateY(-50%);
+    z-index:50; display:flex; flex-direction:column; gap:14px;
+  }
+  #dotnav button{
+    width:10px; height:10px; border-radius:50%;
+    border:1.5px solid var(--gold); background:transparent;
+    cursor:pointer; padding:0; position:relative; opacity:0.55;
+    transition:opacity .2s, transform .2s;
+  }
+  #dotnav button.active{background:var(--gold); opacity:1; transform:scale(1.25);}
+  #dotnav button .tip{
+    position:absolute; right:20px; top:50%; transform:translateY(-50%);
+    background:var(--bg-deep2); border:1px solid var(--line); color:var(--cream);
+    font-family:'IBM Plex Mono',monospace; font-size:11px; padding:5px 9px;
+    white-space:nowrap; border-radius:3px; opacity:0; pointer-events:none;
+    transition:opacity .15s;
+  }
+  #dotnav button:hover .tip{opacity:1;}
+  @media (max-width:800px){ #dotnav{display:none;} }
+
+  /* ---------- hero ---------- */
+  #hero{
+    min-height:100vh; display:flex; align-items:center; padding:60px 0;
+    background:
+      radial-gradient(ellipse at 75% 20%, rgba(201,162,39,0.10), transparent 55%),
+      linear-gradient(180deg, var(--bg-deep2), var(--bg-deep));
+    overflow:hidden;
+  }
+  #hero .wrap{position:relative; z-index:2;}
+  #hero-spiral{
+    position:absolute; right:-120px; top:50%; transform:translateY(-50%);
+    width:640px; height:640px; opacity:0.16; z-index:1;
+    animation:spin 90s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ #hero-spiral{animation:none;} }
+  @keyframes spin{ to{ transform:translateY(-50%) rotate(360deg); } }
+  .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--moss); margin-bottom:22px;
+  }
+  #hero h1{ font-size:clamp(42px,7vw,78px); line-height:1.02; color:var(--cream);}
+  #hero h1 em{ font-style:normal; color:var(--gold);}
+  #hero p.lede{
+    font-size:19px; max-width:520px; color:var(--muted); margin-top:22px;
+  }
+  .scrollcue{
+    margin-top:56px; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    color:var(--muted-dark); letter-spacing:0.1em; text-transform:uppercase;
+  }
+
+  /* ---------- shared bits ---------- */
+  .kicker-num{
+    font-family:'IBM Plex Mono',monospace; color:var(--gold); font-size:13px;
+    letter-spacing:0.1em; margin-bottom:6px; display:block;
+  }
+  .light .kicker-num{color:var(--rust);}
+  h2.sec-title{ font-size:clamp(30px,4vw,44px); margin-bottom:26px; }
+  .lead-text{ font-size:18px; max-width:640px; color:var(--muted); margin-bottom:40px;}
+  .light .lead-text{color:#5a5340;}
+
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media (max-width:760px){ .grid3{grid-template-columns:1fr;} .grid2{grid-template-columns:1fr;} }
+
+  .card{
+    background:rgba(255,255,255,0.03); border:1px solid var(--line);
+    border-radius:6px; padding:26px;
+  }
+  .light .card{background:#fff; border:1px solid #d8cca8;}
+  .card h3{font-size:19px; margin-bottom:10px; color:var(--gold);}
+  .light .card h3{color:var(--moss-dark);}
+  .card p{margin:0; font-size:15.5px; color:var(--muted);}
+  .light .card p{color:#5a5340;}
+
+  figure{margin:0;}
+  figure img{border-radius:5px; border:1px solid var(--line);}
+  figcaption{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted-dark);
+    margin-top:9px; line-height:1.5;
+  }
+  .light figcaption{color:#8a8064;}
+  figcaption a{color:inherit; text-decoration:underline;}
+
+  .video-frame{position:relative; width:100%; padding-top:56.25%; border-radius:5px; overflow:hidden; border:1px solid var(--line); background:#000;}
+  .video-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+
+  /* ---------- timeline ---------- */
+  .tl{ position:relative; margin-top:50px; padding-left:26px; border-left:2px solid var(--moss-dark);}
+  .tl-item{ position:relative; padding-bottom:44px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-33px; top:4px; width:14px; height:14px;
+    border-radius:50%; background:var(--gold); border:3px solid var(--bg-deep);
+  }
+  .tl-item .yr{font-family:'IBM Plex Mono',monospace; color:var(--gold); font-size:14px; margin-bottom:4px; display:block;}
+  .tl-item h4{margin:0 0 6px 0; font-family:'Cinzel',serif; font-size:17px; color:var(--cream);}
+  .tl-item p{margin:0; color:var(--muted); font-size:15.5px; max-width:560px;}
+
+  /* ---------- newgrange stat ---------- */
+  .stat{ font-family:'Cinzel',serif; font-size:clamp(70px,12vw,120px); color:var(--gold); line-height:0.9;}
+  .stat-label{font-family:'IBM Plex Mono',monospace; letter-spacing:0.12em; color:var(--muted); font-size:13px; margin-top:6px;}
+  .callout{ border-radius:6px; padding:24px 26px; margin-top:18px;}
+  .callout.warn{background:rgba(181,80,46,0.16); border:1px solid var(--rust);}
+  .callout.warn h4{color:#e08760; font-family:'Cinzel',serif; margin:0 0 8px 0; font-size:17px;}
+  .callout.warn p{margin:0; color:var(--cream); font-size:15px;}
+
+  /* ---------- symbols ---------- */
+  .symgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:30px;}
+  @media (max-width:760px){ .symgrid{grid-template-columns:repeat(2,1fr);} }
+  .symcard{
+    background:#fff; border:1px solid #d8cca8; border-radius:6px; padding:20px 16px;
+    text-align:center; cursor:pointer; transition:transform .15s, box-shadow .15s;
+  }
+  .symcard:hover{ transform:translateY(-4px); box-shadow:0 10px 24px rgba(0,0,0,0.12); }
+  .symcard .glyph{font-size:44px; margin-bottom:10px; color:var(--rust);}
+  .symcard h4{margin:0 0 8px 0; font-family:'Cinzel',serif; font-size:15px; color:var(--ink);}
+  .symcard p{
+    margin:0; font-size:13px; color:#6b6350; max-height:0; overflow:hidden;
+    transition:max-height .25s ease;
+  }
+  .symcard.open p{max-height:200px; margin-top:6px;}
+
+  /* ---------- ogham tool ---------- */
+  .ogham-tool{
+    background:var(--bg-deep2); border:1px solid var(--line); border-radius:8px;
+    padding:32px; margin-top:16px;
+  }
+  .ogham-tool input{
+    width:100%; font-family:'IBM Plex Mono',monospace; font-size:18px;
+    padding:12px 14px; border-radius:5px; border:1px solid var(--muted-dark);
+    background:#0b140e; color:var(--cream); outline:none;
+  }
+  .ogham-tool input:focus{border-color:var(--gold);}
+  .ogham-render{
+    margin-top:26px; min-height:120px; display:flex; align-items:flex-end;
+    gap:2px; overflow-x:auto; padding-bottom:10px;
+  }
+  .ogham-render .glyph-col{font-size:48px; color:var(--gold); line-height:1;}
+  .ogham-hint{font-size:13px; color:var(--muted-dark); margin-top:12px;}
+
+  /* ---------- quiz ---------- */
+  .quiz-card{
+    background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:8px;
+    padding:26px 28px; margin-bottom:18px;
+  }
+  .quiz-card h4{font-family:'Cinzel',serif; font-size:16px; margin:0 0 14px 0; color:var(--cream);}
+  .quiz-opts{display:flex; flex-direction:column; gap:9px;}
+  .quiz-opts button{
+    text-align:left; font-family:'Spectral',serif; font-size:15px; padding:11px 14px;
+    border-radius:5px; border:1px solid var(--line); background:transparent; color:var(--cream);
+    cursor:pointer; transition:border-color .15s, background .15s;
+  }
+  .quiz-opts button:hover{border-color:var(--gold);}
+  .quiz-opts button.correct{background:rgba(127,161,95,0.25); border-color:var(--moss);}
+  .quiz-opts button.wrong{background:rgba(181,80,46,0.22); border-color:var(--rust);}
+  .quiz-opts button:disabled{cursor:default;}
+  #quiz-score{
+    font-family:'Cinzel',serif; font-size:22px; color:var(--gold); margin-top:6px;
+  }
+
+  /* ---------- footer / credits ---------- */
+  #credits{background:var(--bg-deep2); padding:70px 0; font-size:13.5px; color:var(--muted-dark);}
+  #credits h3{font-family:'Cinzel',serif; font-size:16px; color:var(--muted); margin-bottom:14px;}
+  #credits ul{margin:0; padding-left:18px;}
+  #credits li{margin-bottom:6px;}
+
+  .divider-note{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted-dark);
+    margin-top:10px;
+  }
+  .light .divider-note{color:#8a8064;}
+</style>
+</head>
+<body>
+
+<nav id="dotnav"></nav>
+
+<section id="hero">
+  <svg id="hero-spiral" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#c9a227" stroke-width="3">
+      <path d="M100,100 m0,-55 a55,55 0 1 1 -38.9,93.9" transform="rotate(0 100 100)"/>
+      <path d="M100,100 m0,-55 a55,55 0 1 1 -38.9,93.9" transform="rotate(120 100 100)"/>
+      <path d="M100,100 m0,-55 a55,55 0 1 1 -38.9,93.9" transform="rotate(240 100 100)"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="tag">An interactive lesson &middot; Ireland's ancient people</div>
+    <h1>The <em>Celts</em><br>of Ireland</h1>
+    <p class="lede">Where they came from, how they lived, the gods and heroes they told stories about, and the symbols they left carved in stone.</p>
+    <div class="scrollcue">Scroll to begin &darr;</div>
+  </div>
+</section>
+
+<section id="origins" class="light">
+  <div class="wrap">
+    <span class="kicker-num">I</span>
+    <div class="eyebrow">Getting started</div>
+    <h2 class="sec-title">Who were the Celts?</h2>
+    <p class="lead-text">Not one nation, not one king. More a wide family of peoples across ancient Europe who shared a similar language family, similar customs, and a similar art style.</p>
+    <div class="grid3">
+      <div class="card"><h3>Not an empire</h3><p>There was never a single Celtic country or ruler. It's better to think of it as a cultural and linguistic tradition shared by many separate peoples.</p></div>
+      <div class="card"><h3>A wide reach</h3><p>Celtic culture stretched from Central Europe across to Spain, France, Britain, and eventually Ireland.</p></div>
+      <div class="card"><h3>Try this</h3><p>Think of a group back home who shares a language and customs across a wide region without being one single country. Sound familiar?</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="arrival">
+  <div class="wrap">
+    <span class="kicker-num">II</span>
+    <div class="eyebrow">Arrival</div>
+    <h2 class="sec-title">How did they get to Ireland?</h2>
+    <p class="lead-text">It wasn't one dramatic invasion. Celtic culture and language arrived gradually, over hundreds of years, through trade, contact, and small movements of people.</p>
+    <div class="tl">
+      <div class="tl-item">
+        <span class="yr">c. 800 BCE</span>
+        <h4>Hallstatt culture</h4>
+        <p>An early Celtic culture takes shape in Central Europe, named after a site in Austria.</p>
+      </div>
+      <div class="tl-item">
+        <span class="yr">c. 450 BCE</span>
+        <h4>La T&egrave;ne style spreads</h4>
+        <p>A new, more flowing art style emerges and spreads across Celtic Europe, famous for its swirling spirals.</p>
+      </div>
+      <div class="tl-item">
+        <span class="yr">from c. 500 BCE</span>
+        <h4>Celtic language reaches Ireland</h4>
+        <p>Slowly, over generations, the people already living in Ireland adopt Celtic language and customs. No single invasion, just steady change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="society" class="light">
+  <div class="wrap">
+    <span class="kicker-num">III</span>
+    <div class="eyebrow">Society</div>
+    <h2 class="sec-title">Everyday life and society</h2>
+    <div class="grid2">
+      <div>
+        <p class="lead-text" style="margin-bottom:24px;">Ireland was divided into small kingdoms, each with its own laws, roles, and rhythms of life.</p>
+        <div class="card" style="margin-bottom:14px;"><h3>Tuatha, small kingdoms</h3><p>Each led by its own king or chief. There were over a hundred of these small kingdoms across the island at once.</p></div>
+        <div class="card" style="margin-bottom:14px;"><h3>Brehon Law</h3><p>A spoken, later written, legal system covering fairness in disputes, property, and marriage.</p></div>
+        <div class="card"><h3>Cattle were wealth</h3><p>The more cattle a family owned, the richer and more respected they were.</p></div>
+      </div>
+      <div class="card" style="align-self:start;">
+        <h3>Roles in society</h3>
+        <p style="margin-bottom:10px;">Nobility and warriors, who led and defended the tuath.</p>
+        <p style="margin-bottom:10px;">Druids, a mix of priest, judge, and teacher, highly respected.</p>
+        <p style="margin-bottom:10px;">Fil&iacute;, poets trained for years, keepers of history and memory.</p>
+        <p>Farmers and craftspeople, the backbone of daily life.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="homes">
+  <div class="wrap">
+    <span class="kicker-num">IV</span>
+    <div class="eyebrow">Daily life</div>
+    <h2 class="sec-title">What did their homes look like?</h2>
+    <div class="grid2" style="align-items:start;">
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Roundhouse_%28dwelling%29_Celtic_Wales.jpeg" alt="A reconstructed Celtic roundhouse with a conical thatched roof">
+        <figcaption>A reconstructed Celtic roundhouse. Wikimedia Commons.</figcaption>
+      </figure>
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Griahan_of_aileach.jpg" alt="Grianan of Aileach, a stone ringfort in County Donegal">
+        <figcaption>Grian&aacute;n of Aileach, a stone ringfort in Co. Donegal &mdash; Irish mythology says it was built by the Dagda himself. Wikimedia Commons.</figcaption>
+      </figure>
+    </div>
+    <div class="grid3" style="margin-top:26px;">
+      <div class="card"><h3>Roundhouses</h3><p>Circular buildings with a wooden frame, woven walls, and a thatched roof.</p></div>
+      <div class="card"><h3>Ringforts</h3><p>Circular farmstead enclosures. Tens of thousands still stand across Ireland today.</p></div>
+      <div class="card"><h3>Crann&oacute;gs</h3><p>Small, man made islands built out in lakes, useful for keeping a homestead safe.</p></div>
+    </div>
+    <div style="margin-top:30px;">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/z1teGofZCk4" title="The crannog at Craggaunowen Heritage Museum" allowfullscreen loading="lazy"></iframe></div>
+      <p class="divider-note">Walkthrough of a reconstructed crann&oacute;g at Craggaunowen Heritage Museum, Co. Clare.</p>
+    </div>
+  </div>
+</section>
+
+<section id="mythology" class="light">
+  <div class="wrap">
+    <span class="kicker-num">V</span>
+    <div class="eyebrow">Mythology</div>
+    <h2 class="sec-title">Gods and magical beings</h2>
+    <p class="lead-text">The Tuatha D&eacute; Danann were a race of gods and magical people said to have ruled Ireland long ago. Later folklore reimagined them as the Aos S&iacute;, or fairy folk.</p>
+    <div class="grid3">
+      <div class="card"><h3>Lugh</h3><p>Skilled at everything, a bit like a master of all trades.</p></div>
+      <div class="card"><h3>The Dagda</h3><p>A powerful, generous father figure god, linked to abundance.</p></div>
+      <div class="card"><h3>The Morr&iacute;gan</h3><p>Goddess of war and fate, said to appear as a crow.</p></div>
+    </div>
+    <div style="margin-top:30px;">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/h6mazAiTHTs" title="An introduction to the Tuatha De Danann" allowfullscreen loading="lazy"></iframe></div>
+      <p class="divider-note">A short introduction to the Tuatha D&eacute; Danann.</p>
+    </div>
+  </div>
+</section>
+
+<section id="heroes">
+  <div class="wrap">
+    <span class="kicker-num">VI</span>
+    <div class="eyebrow">Mythology</div>
+    <h2 class="sec-title">Heroes worth knowing</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>C&uacute; Chulainn</h3>
+        <p>A legendary warrior who transformed into a terrifying fighter in battle, his "riastrad" or battle frenzy. Think of it as an ancient superhero origin story.</p>
+      </div>
+      <div class="card">
+        <h3>Fionn mac Cumhaill</h3>
+        <p>A wise hero who gained great knowledge by tasting the magical Salmon of Knowledge, then led the Fianna, Ireland's legendary band of warriors.</p>
+      </div>
+    </div>
+    <div style="margin-top:30px;">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/slIHgO5eUD4" title="Cu Chulainn: Ireland's Greatest Hero" allowfullscreen loading="lazy"></iframe></div>
+      <p class="divider-note">The story of C&uacute; Chulainn, Ireland's greatest hero.</p>
+    </div>
+  </div>
+</section>
+
+<section id="newgrange">
+  <div class="wrap">
+    <span class="kicker-num">VII</span>
+    <div class="eyebrow">A surprising fact</div>
+    <h2 class="sec-title">Newgrange, older than you'd think</h2>
+    <div class="grid2" style="align-items:center; margin-bottom:36px;">
+      <div>
+        <div class="stat">3200</div>
+        <div class="stat-label">BCE &mdash; older than the pyramids of egypt, older than stonehenge</div>
+      </div>
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Entrance_stone%2C_Newgrange.JPG" alt="The carved entrance stone at Newgrange, decorated with triple spirals">
+        <figcaption>The entrance stone at Newgrange, carved with triple spirals over 5,000 years ago. Wikimedia Commons, CC BY-SA 3.0.</figcaption>
+      </figure>
+    </div>
+    <div class="callout warn">
+      <h4>Newgrange was NOT built by the Celts</h4>
+      <p>It was built by farming people thousands of years before the Celts ever arrived in Ireland. A very common mix up, worth clearing up. On the winter solstice, sunlight travels down a long passage and lights the inner chamber for a few minutes. Later Celtic storytellers imagined it as the home of the god Aengus, so even though it's older than the Celts, it became part of their stories.</p>
+    </div>
+    <div style="margin-top:30px;">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/2ldH0a_LsX4" title="New Light at Newgrange, OPW" allowfullscreen loading="lazy"></iframe></div>
+      <p class="divider-note">Footage of the winter solstice illumination at Newgrange, from the Office of Public Works.</p>
+    </div>
+  </div>
+</section>
+
+<section id="art" class="light">
+  <div class="wrap">
+    <span class="kicker-num">VIII</span>
+    <div class="eyebrow">Art and symbols</div>
+    <h2 class="sec-title">Celtic art and what the symbols mean</h2>
+    <p class="lead-text">Known for flowing spirals and interlocking patterns rather than realistic pictures. This style, called La T&egrave;ne art, later mixed with Christian art to create works like the Book of Kells.</p>
+    <div class="grid2" style="align-items:start; margin-bottom:10px;">
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/KellsFol034rChiRhoMonogram.jpg" alt="The Chi Rho page from the Book of Kells, folio 34r">
+        <figcaption>The Chi Rho page, Book of Kells, folio 34r, c. 800 CE. Trinity College Dublin, public domain.</figcaption>
+      </figure>
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/qtQAsvUiwPg" title="Symbolism in the Book of Kells, Trinity College Dublin" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+    <p class="divider-note" style="margin-bottom:36px;">Dr Rachel Moss, Trinity College Dublin, on the hidden meanings in the Book of Kells.</p>
+
+    <h3 style="font-family:'Cinzel',serif; font-size:19px; margin-bottom:6px;">Tap a symbol to reveal its meaning</h3>
+    <div class="symgrid" id="symgrid">
+      <div class="symcard" data-sym="triskele">
+        <div class="glyph">&#9751;</div>
+        <h4>Triskele</h4>
+        <p>A triple spiral. Often read as life, death, and rebirth, or land, sea, and sky.</p>
+      </div>
+      <div class="symcard" data-sym="spiral">
+        <div class="glyph">&#9757;</div>
+        <h4>Spiral</h4>
+        <p>A single spiral, standing for growth and journey.</p>
+      </div>
+      <div class="symcard" data-sym="knot">
+        <div class="glyph">&#8734;</div>
+        <h4>Knotwork</h4>
+        <p>Interlocking lines with no beginning or end, standing for eternity and connection.</p>
+      </div>
+      <div class="symcard" data-sym="triquetra">
+        <div class="glyph">&#9765;</div>
+        <h4>Triquetra</h4>
+        <p>A three pointed knot, a trinity symbol later linked to Christian belief too.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ogham">
+  <div class="wrap">
+    <span class="kicker-num">IX</span>
+    <div class="eyebrow">Writing</div>
+    <h2 class="sec-title">Ogham, Ireland's ancient alphabet</h2>
+    <p class="lead-text">Ireland's oldest known writing system, made of straight lines and notches carved along the edge of standing stones. Mostly used for short things like names, a bit like an ancient signature.</p>
+
+    <div class="grid2" style="align-items:start; margin-bottom:36px;">
+      <figure>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ogham-1013841%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.jpg" alt="An Ogham stone on the Dingle Peninsula, County Kerry">
+        <figcaption>An Ogham stone, Dingle Peninsula, Co. Kerry. Wikimedia Commons.</figcaption>
+      </figure>
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/7jwFUHp9JQE" title="Ogham Writing Explained, beginner version" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+
+    <div class="ogham-tool">
+      <h3 style="font-family:'Cinzel',serif; font-size:18px; margin-bottom:14px; color:var(--cream);">Try it: carve your name in Ogham</h3>
+      <input type="text" id="ogham-input" maxlength="16" placeholder="Type a name, for example MARIA">
+      <div class="ogham-render" id="ogham-render"></div>
+      <p class="ogham-hint">This is a simplified, illustrative mapping for fun, not an authentic linguistic transliteration of Old Irish. And remember: the popular idea that each Ogham letter equals a specific tree is a modern romantic idea, not confirmed by ancient sources.</p>
+    </div>
+  </div>
+</section>
+
+<section id="legacy" class="light">
+  <div class="wrap">
+    <span class="kicker-num">X</span>
+    <div class="eyebrow">Legacy</div>
+    <h2 class="sec-title">Why it still matters</h2>
+    <div class="grid3">
+      <div class="card"><h3>Language</h3><p>Modern Irish grew directly out of this ancient Celtic language, still spoken and taught today.</p></div>
+      <div class="card"><h3>Design</h3><p>Spiral and knot patterns still appear in Irish jewellery, tattoos, and art.</p></div>
+      <div class="card"><h3>Stories</h3><p>These myths and heroes still show up in books, movies, and games around the world.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <span class="kicker-num">XI</span>
+    <div class="eyebrow">Wrap up</div>
+    <h2 class="sec-title">Quick check</h2>
+    <p class="lead-text">Five questions, no pressure. See how much stuck.</p>
+    <div id="quiz-root"></div>
+    <div id="quiz-score"></div>
+  </div>
+</section>
+
+<section id="credits" class="wrap">
+  <h3>Sources and credits</h3>
+  <ul>
+    <li>Images via Wikimedia Commons: Newgrange entrance stone (CC BY-SA 3.0), Book of Kells folio 34r (public domain, Trinity College Dublin), Ogham stone at Dingle, roundhouse reconstruction, and Grian&aacute;n of Aileach. See each image caption for details.</li>
+    <li>Video: "New Light at Newgrange," Office of Public Works (OPW). Winter solstice footage from Newgrange, Co. Meath.</li>
+    <li>Video: "Symbolism in the Book of Kells," Trinity College Dublin.</li>
+    <li>Video: Craggaunowen Heritage Museum crann&oacute;g walkthrough.</li>
+    <li>Videos on the Tuatha D&eacute; Danann, C&uacute; Chulainn, and Ogham writing, credited to their respective creators on YouTube.</li>
+  </ul>
+</section>
+
+<script>
+// ---------- dot nav ----------
+const sections = [...document.querySelectorAll('section[id]')];
+const dotnav = document.getElementById('dotnav');
+sections.forEach(sec=>{
+  const btn = document.createElement('button');
+  const label = sec.dataset.label || sec.querySelector('h1,h2')?.textContent || sec.id;
+  btn.innerHTML = `<span class="tip">${label}</span>`;
+  btn.addEventListener('click', ()=> sec.scrollIntoView({behavior:'smooth'}));
+  btn.dataset.target = sec.id;
+  dotnav.appendChild(btn);
+});
+const dotBtns = [...dotnav.querySelectorAll('button')];
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      dotBtns.forEach(b=>b.classList.toggle('active', b.dataset.target===e.target.id));
+    }
+  });
+},{ threshold:0.5 });
+sections.forEach(s=>io.observe(s));
+
+// ---------- symbol cards ----------
+document.querySelectorAll('.symcard').forEach(c=>{
+  c.addEventListener('click', ()=> c.classList.toggle('open'));
+});
+
+// ---------- ogham tool ----------
+const oghamMap = {
+  A:'\u1690', B:'\u1681', C:'\u1689', D:'\u1687', E:'\u1693', F:'\u1683',
+  G:'\u168C', H:'\u1686', I:'\u1694', J:'\u1694', K:'\u1689', L:'\u1682',
+  M:'\u168B', N:'\u1685', O:'\u1691', P:'\u168A', Q:'\u168A', R:'\u168F',
+  S:'\u1684', T:'\u1688', U:'\u1692', V:'\u1683', W:'\u1692', X:'\u168E',
+  Y:'\u1694', Z:'\u168E'
+};
+const oghamInput = document.getElementById('ogham-input');
+const oghamRender = document.getElementById('ogham-render');
+function renderOgham(text){
+  oghamRender.innerHTML = '';
+  [...text.toUpperCase()].forEach(ch=>{
+    if(ch === ' '){
+      const sp = document.createElement('div');
+      sp.style.width = '18px';
+      oghamRender.appendChild(sp);
+      return;
+    }
+    const g = oghamMap[ch];
+    if(!g) return;
+    const col = document.createElement('div');
+    col.className = 'glyph-col';
+    col.textContent = g;
+    oghamRender.appendChild(col);
+  });
+}
+oghamInput.addEventListener('input', e=> renderOgham(e.target.value));
+renderOgham('CELTIC');
+oghamInput.value = 'CELTIC';
+
+// ---------- quiz ----------
+const quiz = [
+  {q:"About when did Celtic language and culture begin reaching Ireland?", opts:["Around 500 BCE, gradually","In one invasion in 1200 CE","With the Romans in 43 CE"], a:0},
+  {q:"What was used as a measure of wealth in early Irish society?", opts:["Gold coins","Cattle","Land deeds"], a:1},
+  {q:"Who built Newgrange?", opts:["The Celts","Neolithic farming people, before the Celts arrived","The Vikings"], a:1},
+  {q:"What does a triskele usually represent?", opts:["A single family's crest","Cycles, like life, death, and rebirth","A king's signature"], a:1},
+  {q:"What was Ogham mostly used for?", opts:["Long religious texts","Short things like names, carved on stone","Trade contracts"], a:1},
+];
+const quizRoot = document.getElementById('quiz-root');
+let score = 0, answered = 0;
+quiz.forEach((item, i)=>{
+  const card = document.createElement('div');
+  card.className = 'quiz-card';
+  const h = document.createElement('h4');
+  h.textContent = `${i+1}. ${item.q}`;
+  card.appendChild(h);
+  const optsWrap = document.createElement('div');
+  optsWrap.className = 'quiz-opts';
+  item.opts.forEach((opt, oi)=>{
+    const b = document.createElement('button');
+    b.textContent = opt;
+    b.addEventListener('click', ()=>{
+      [...optsWrap.children].forEach(x=>x.disabled = true);
+      if(oi === item.a){ b.classList.add('correct'); score++; }
+      else {
+        b.classList.add('wrong');
+        optsWrap.children[item.a].classList.add('correct');
+      }
+      answered++;
+      updateScore();
+    });
+    optsWrap.appendChild(b);
+  });
+  card.appendChild(optsWrap);
+  quizRoot.appendChild(card);
+});
+function updateScore(){
+  const el = document.getElementById('quiz-score');
+  el.textContent = answered === quiz.length
+    ? `You scored ${score} out of ${quiz.length}.`
+    : `Score so far: ${score} out of ${answered} answered.`;
+}
+</script>
+</body>
+</html>
